@@ -3,8 +3,8 @@
 import { useActionState } from "react";
 import { Loader2, LogIn } from "lucide-react";
 
-import { ActionFeedback } from "@/components/action-feedback";
-import { FormField } from "@/components/form-field";
+import { ActionFeedback } from "@/components/shared/action-feedback";
+import { FormField } from "@/components/shared/form-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { initialActionState } from "@/lib/action-state";

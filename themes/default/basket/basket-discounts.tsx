@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { X } from "lucide-react";
 import type { components } from "tebex-headless";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -2,9 +2,9 @@
 
 import { useActionState, useEffect, useRef } from "react";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { SectionCard } from "@/components/admin/section-card";
-import { FormField } from "@/components/form-field";
+import { FormField } from "@/components/shared/form-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";

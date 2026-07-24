@@ -1,8 +1,8 @@
 import { Boxes } from "lucide-react";
 
 import { CategoryTable } from "@/components/admin/category-table";
-import { EmptyState } from "@/components/empty-state";
-import { ErrorPanel } from "@/components/error-panel";
+import { EmptyState } from "@/components/shared/empty-state";
+import { ErrorPanel } from "@/components/shared/error-panel";
 import { PageHeader } from "@/components/admin/page-header";
 import { getCategoriesWithPackages } from "@/lib/tebex/queries";
 

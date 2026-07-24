@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { EmptyState } from "@/components/empty-state";
-import { ErrorPanel } from "@/components/error-panel";
+import { EmptyState } from "@/components/shared/empty-state";
+import { ErrorPanel } from "@/components/shared/error-panel";
 import { Button } from "@/components/ui/button";
 import type { getAllPackages } from "@/lib/tebex/queries";
 import { PageHeading } from "@/themes/default/shared/page-heading";

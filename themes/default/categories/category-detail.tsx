@@ -1,6 +1,6 @@
 import type { components } from "tebex-headless";
 
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/components/shared/empty-state";
 import type { getCategoriesWithPackages } from "@/lib/tebex/queries";
 import { PackageCard } from "@/themes/default/packages/package-card";
 import { StorePage } from "@/themes/default/shared/page-container";

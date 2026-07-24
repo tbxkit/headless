@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import type { components } from "tebex-headless";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { Button } from "@/components/ui/button";
 import { initialActionState } from "@/lib/action-state";
 import { formatCurrency } from "@/lib/format";

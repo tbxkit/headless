@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { SkipLink } from "@/components/skip-link";
+import { SkipLink } from "@/components/shared/skip-link";
 import { getCurrentBasket } from "@/lib/store/basket";
 import { getCategories, getCustomPages, getWebstore } from "@/lib/tebex/queries";
 

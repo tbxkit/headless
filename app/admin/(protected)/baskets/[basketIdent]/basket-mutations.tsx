@@ -4,13 +4,13 @@ import { useActionState } from "react";
 import { Plus, X } from "lucide-react";
 import type { components } from "tebex-headless";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { JSONViewer } from "@/components/admin/json-viewer";
 import { SectionCard } from "@/components/admin/section-card";
-import { FormField } from "@/components/form-field";
+import { FormField } from "@/components/shared/form-field";
 import { confirmSubmit } from "@/lib/confirm-submit";
 
 import { initialActionState } from "@/lib/action-state";

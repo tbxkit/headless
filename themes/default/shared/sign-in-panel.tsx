@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { ExternalLink, LogIn } from "lucide-react";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { Button } from "@/components/ui/button";
 import { initialActionState } from "@/lib/action-state";
 import { getSignInLinksAction } from "@/lib/store/actions";

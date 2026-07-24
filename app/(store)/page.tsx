@@ -1,4 +1,4 @@
-import { ErrorPanel } from "@/components/error-panel";
+import { ErrorPanel } from "@/components/shared/error-panel";
 import { getAllPackages, getCategoriesWithPackages, getSidebarModules, getWebstore } from "@/lib/tebex/queries";
 import { Homepage } from "@/themes/default/homepage/homepage";
 

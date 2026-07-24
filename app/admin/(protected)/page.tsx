@@ -4,7 +4,7 @@ import { Boxes, ExternalLink, FileText, Package } from "lucide-react";
 import { MetricCard, StatGrid } from "@/components/admin/metric-card";
 import { PageHeader } from "@/components/admin/page-header";
 import { SectionCard } from "@/components/admin/section-card";
-import { ErrorPanel } from "@/components/error-panel";
+import { ErrorPanel } from "@/components/shared/error-panel";
 import { Badge } from "@/components/ui/badge";
 import { getAllPackages, getCategories, getCustomPages, getWebstore } from "@/lib/tebex/queries";
 

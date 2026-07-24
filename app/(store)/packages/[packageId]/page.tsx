@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ErrorPanel } from "@/components/error-panel";
+import { ErrorPanel } from "@/components/shared/error-panel";
 import { Button } from "@/components/ui/button";
 import { stripHtml } from "@/lib/format";
 import { getPackage } from "@/lib/tebex/queries";

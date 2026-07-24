@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { SkipLink } from "@/components/skip-link";
+import { SkipLink } from "@/components/shared/skip-link";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 

@@ -9,7 +9,7 @@ import {
 
 import { DataTable, type DataTableColumn } from "@/components/admin/data-table";
 import { EnumBadge } from "@/components/admin/status-badge";
-import { FormField } from "@/components/form-field";
+import { FormField } from "@/components/shared/form-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

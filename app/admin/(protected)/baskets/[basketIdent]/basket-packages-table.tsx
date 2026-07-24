@@ -4,8 +4,8 @@ import { useActionState } from "react";
 import { Trash2 } from "lucide-react";
 import type { components } from "tebex-headless";
 
-import { ActionFeedback } from "@/components/action-feedback";
-import { EmptyState } from "@/components/empty-state";
+import { ActionFeedback } from "@/components/shared/action-feedback";
+import { EmptyState } from "@/components/shared/empty-state";
 import { EnumBadge } from "@/components/admin/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

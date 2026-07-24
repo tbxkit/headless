@@ -2,14 +2,14 @@
 
 import { useActionState, useEffect, useRef } from "react";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { JSONViewer } from "@/components/admin/json-viewer";
 import { PropertyGrid } from "@/components/admin/property-grid";
 import { SectionCard } from "@/components/admin/section-card";
-import { FormField } from "@/components/form-field";
+import { FormField } from "@/components/shared/form-field";
 import { initialActionState } from "@/lib/action-state";
 
 import { lookupTieredCategoriesAction, updateTierAction } from "./actions";

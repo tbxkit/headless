@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/components/shared/empty-state";
 import { JSONViewer } from "./json-viewer";
 
 // HTTP-method color coding (GET blue, POST green, PUT/PATCH amber, DELETE

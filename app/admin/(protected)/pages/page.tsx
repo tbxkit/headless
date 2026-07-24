@@ -1,8 +1,8 @@
 import { FileText } from "lucide-react";
 
 import { CMSPageTable } from "@/components/admin/cms-page-table";
-import { ErrorPanel } from "@/components/error-panel";
-import { EmptyState } from "@/components/empty-state";
+import { ErrorPanel } from "@/components/shared/error-panel";
+import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/admin/page-header";
 import { getCustomPages } from "@/lib/tebex/queries";
 

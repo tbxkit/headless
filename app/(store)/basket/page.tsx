@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ErrorPanel } from "@/components/error-panel";
+import { ErrorPanel } from "@/components/shared/error-panel";
 import { Button } from "@/components/ui/button";
 import { getCurrentBasket } from "@/lib/store/basket";
 import { BasketPage } from "@/themes/default/basket/basket-page";

@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { ColorPicker, ColorService, type IColor } from "react-color-palette";
 import "react-color-palette/css";
 
-import { ActionFeedback } from "@/components/action-feedback";
+import { ActionFeedback } from "@/components/shared/action-feedback";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
