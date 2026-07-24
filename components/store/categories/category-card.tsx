@@ -37,16 +37,16 @@ export function CategoryCard({
         ) : (
           <Boxes className="absolute inset-0 m-auto size-10 text-muted-foreground/30" />
         )}
-        {/* Text size responds to the card's own rendered width (auto-fill
-            grid, see themes/default/homepage/homepage.tsx), not the
-            viewport - a narrow viewport can still produce a wide card, and
-            vice versa. */}
-        {/* Fixed black/white, not theme tokens: this is a legibility scrim
-            over an arbitrary photo, not themed chrome - it needs to stay
-            dark regardless of light/dark mode so the white text on top
-            stays readable. `from-foreground/70` would invert in dark mode
-            (foreground is near-white there), producing a near-invisible
-            light-on-light scrim. */}
+        {/* Text size responds to the card's own rendered width via a
+            container query (auto-fill grid, see
+            components/store/homepage/homepage.tsx), not the viewport - a
+            narrow viewport can still produce a wide card, and vice versa.
+            The overlay scrim is fixed black/white rather than theme tokens:
+            it's a legibility scrim over an arbitrary photo, not themed
+            chrome, so it must stay dark in both light and dark mode -
+            `from-foreground/70` would invert in dark mode (foreground is
+            near-white there), producing a near-invisible light-on-light
+            scrim. */}
         <div className="relative z-10 bg-linear-to-t from-black/70 to-transparent p-4 pt-10">
           <p className="font-heading text-white @sm/ccard:text-lg">{category.name}</p>
           {category.packages && (
