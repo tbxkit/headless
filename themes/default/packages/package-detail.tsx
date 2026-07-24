@@ -3,7 +3,9 @@ import type { components } from "tebex-headless";
 
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { StoreBreadcrumb, StorePage, TrustSignals } from "@/themes/default/shared";
+import { StorePage } from "@/themes/default/shared/page-container";
+import { StoreBreadcrumb } from "@/themes/default/shared/store-breadcrumb";
+import { TrustSignals } from "@/themes/default/shared/trust-signals";
 
 import { AddToBasketForm } from "./add-to-basket-form";
 import { PackageGallery } from "./package-gallery";

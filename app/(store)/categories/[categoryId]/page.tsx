@@ -6,8 +6,8 @@ import { ErrorPanel } from "@/components/error-panel";
 import { Button } from "@/components/ui/button";
 import { stripHtml } from "@/lib/format";
 import { getCategoriesWithPackages, getCategory } from "@/lib/tebex/queries";
-import { CategoryDetail } from "@/themes/default/categories";
-import { StorePage } from "@/themes/default/shared";
+import { CategoryDetail } from "@/themes/default/categories/category-detail";
+import { StorePage } from "@/themes/default/shared/page-container";
 
 export const dynamic = "force-dynamic";
 

@@ -6,11 +6,12 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/format";
 import type { getAllPackages, getCategoriesWithPackages, getSidebarModules, getWebstore } from "@/lib/tebex/queries";
-import { CategoryCard } from "@/themes/default/categories";
-import { AddToBasketForm, PackageCard } from "@/themes/default/packages";
+import { CategoryCard } from "@/themes/default/categories/category-card";
+import { AddToBasketForm } from "@/themes/default/packages/add-to-basket-form";
+import { PackageCard } from "@/themes/default/packages/package-card";
 
 import { SectionHeader } from "./section-header";
-import { StoreSidebarModule } from "./sidebar-module-card";
+import { StoreSidebarModule } from "./store-sidebar-module";
 
 type WebstoreResult = Awaited<ReturnType<typeof getWebstore>>;
 type Webstore = Extract<WebstoreResult, { ok: true }>["data"]["data"];

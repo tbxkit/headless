@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { StorefrontShell } from "@/themes/default/layout";
+import { StorefrontShell } from "@/themes/default/layout/storefront-shell";
 import { getWebstore } from "@/lib/tebex/queries";
 import { stripHtml } from "@/lib/format";
 

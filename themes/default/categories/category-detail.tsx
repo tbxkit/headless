@@ -2,8 +2,9 @@ import type { components } from "tebex-headless";
 
 import { EmptyState } from "@/components/empty-state";
 import type { getCategoriesWithPackages } from "@/lib/tebex/queries";
-import { PackageCard } from "@/themes/default/packages";
-import { StoreBreadcrumb, StorePage } from "@/themes/default/shared";
+import { PackageCard } from "@/themes/default/packages/package-card";
+import { StorePage } from "@/themes/default/shared/page-container";
+import { StoreBreadcrumb } from "@/themes/default/shared/store-breadcrumb";
 
 import { CategoryCard } from "./category-card";
 

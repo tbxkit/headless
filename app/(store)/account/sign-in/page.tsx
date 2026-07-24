@@ -1,4 +1,4 @@
-import { SignInPanel } from "@/themes/default/shared";
+import { SignInPanel } from "@/themes/default/shared/sign-in-panel";
 
 export default function SignInPage() {
   return (

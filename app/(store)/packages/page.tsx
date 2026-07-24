@@ -1,5 +1,5 @@
 import { getAllPackages } from "@/lib/tebex/queries";
-import { PackagesPage } from "@/themes/default/packages";
+import { PackagesPage } from "@/themes/default/packages/packages-page";
 
 export const dynamic = "force-dynamic";
 

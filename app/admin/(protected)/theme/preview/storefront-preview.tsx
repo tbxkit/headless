@@ -14,14 +14,10 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { CategoryCard } from "@/themes/default/categories";
-// Imported from their own files, not the "@/themes/default/layout" barrel:
-// that barrel also re-exports `StorefrontShell`, a server component with
-// real (non-type-only) data-fetching imports, which would otherwise pull a
-// "next/headers"-dependent chain into this client component's bundle.
+import { CategoryCard } from "@/themes/default/categories/category-card";
 import { SiteFooter } from "@/themes/default/layout/site-footer";
 import { SiteHeader } from "@/themes/default/layout/site-header";
-import { PackageCard } from "@/themes/default/packages";
+import { PackageCard } from "@/themes/default/packages/package-card";
 
 import {
   PREVIEW_CATEGORIES,

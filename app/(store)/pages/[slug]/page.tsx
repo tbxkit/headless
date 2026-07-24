@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { stripHtml } from "@/lib/format";
 import { getCustomPages } from "@/lib/tebex/queries";
-import { CMSPage } from "@/themes/default/pages";
+import { CMSPage } from "@/themes/default/pages/cms-page";
 
 export const dynamic = "force-dynamic";
 

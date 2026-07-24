@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ErrorPanel } from "@/components/error-panel";
 import { Button } from "@/components/ui/button";
 import { getCurrentBasket } from "@/lib/store/basket";
-import { BasketPage } from "@/themes/default/basket";
+import { BasketPage } from "@/themes/default/basket/basket-page";
 
 export const dynamic = "force-dynamic";
 
