@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,11 +16,15 @@ import { getPackage } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 
-export default async function PackageDetailPage({
-  params,
-}: {
-  params: Promise<{ packageId: string }>;
-}) {
+type PackageDetailPageProps = { params: Promise<{ packageId: string }> };
+
+export async function generateMetadata({ params }: PackageDetailPageProps): Promise<Metadata> {
+  const { packageId } = await params;
+  const result = await getPackage(packageId);
+  return { title: (result.ok && result.data?.name) || packageId };
+}
+
+export default async function PackageDetailPage({ params }: PackageDetailPageProps) {
   const { packageId } = await params;
   const result = await getPackage(packageId);
 

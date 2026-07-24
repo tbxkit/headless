@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Boxes, ExternalLink, FileText, Package } from "lucide-react";
 
@@ -9,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { getAllPackages, getCategories, getCustomPages, getWebstore } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function AdminDashboardPage() {
   const [webstoreResult, categoriesResult, packagesResult, pagesResult] = await Promise.all([

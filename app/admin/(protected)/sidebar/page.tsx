@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LayoutPanelTop } from "lucide-react";
 
 import { EmptyState } from "@/components/shared/empty-state";
@@ -7,6 +8,7 @@ import { SidebarModuleCard } from "@/components/admin/sidebar-module-card";
 import { getSidebarModules } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Sidebar modules" };
 
 export default async function SidebarModulesPage() {
   const result = await getSidebarModules();

@@ -20,19 +20,19 @@ export const PREVIEW_CATEGORIES: Category[] = [
     name: "Ranks",
     slug: "ranks",
     packages: [{ id: 1 }, { id: 2 }, { id: 3 }],
-  } as Category,
+  },
   {
     id: 102,
     name: "Crates",
     slug: "crates",
     packages: [{ id: 4 }, { id: 5 }],
-  } as Category,
+  },
   {
     id: 103,
     name: "Perks",
     slug: "perks",
     packages: [{ id: 6 }],
-  } as Category,
+  },
 ];
 
 export const PREVIEW_PAGES: CMSPage[] = [
@@ -42,14 +42,14 @@ export const PREVIEW_PAGES: CMSPage[] = [
     slug: "support",
     hidden: false,
     disabled: false,
-  } as CMSPage,
+  },
   {
     id: 202,
     title: "How it works",
     slug: "how-it-works",
     hidden: false,
     disabled: false,
-  } as CMSPage,
+  },
 ];
 
 export const PREVIEW_ADMIN_ROWS: AdminPreviewRow[] = [
@@ -87,7 +87,7 @@ export const PREVIEW_PACKAGES: Package[] = [
     base_price: 29.99,
     discount: 5,
     currency: "USD",
-  } as Package,
+  },
   {
     id: 302,
     name: "Summer Crate",
@@ -96,7 +96,7 @@ export const PREVIEW_PACKAGES: Package[] = [
     category: { id: 102, name: "Crates" },
     total_price: 14.99,
     currency: "USD",
-  } as Package,
+  },
   {
     id: 303,
     name: "Builder Perk",
@@ -105,7 +105,7 @@ export const PREVIEW_PACKAGES: Package[] = [
     category: { id: 103, name: "Perks" },
     total_price: 9.99,
     currency: "USD",
-  } as Package,
+  },
 ];
 
 export const CHART_KEYS = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;

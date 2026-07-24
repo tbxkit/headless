@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { PageHeader } from "@/components/admin/page-header";
 import { storageBackend } from "@/lib/storage/storage";
 import { getTheme } from "@/lib/ui/theme";
@@ -8,6 +10,7 @@ import { ThemeForm } from "./theme-form";
 // content worth prerendering, and it shouldn't require the storage backend
 // (e.g. Redis) to be reachable at build time.
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Storefront theme" };
 
 export default async function ThemePage() {
   const theme = await getTheme();

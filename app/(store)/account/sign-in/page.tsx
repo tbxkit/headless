@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
+
 import { SignInPanel } from "@/components/store/common/sign-in-panel";
+
+export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage() {
   return (

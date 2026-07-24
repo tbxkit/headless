@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { XCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = { title: "Checkout cancelled" };
 
 export default function CheckoutCancelPage() {
   return (

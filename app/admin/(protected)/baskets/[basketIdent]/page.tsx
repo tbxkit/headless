@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
 
 import { ErrorPanel } from "@/components/shared/error-panel";
@@ -19,11 +20,16 @@ import { BasketPackagesTable } from "./basket-packages-table";
 
 export const dynamic = "force-dynamic";
 
-export default async function BasketDetailPage({
-  params,
-}: {
-  params: Promise<{ basketIdent: string }>;
-}) {
+type BasketDetailPageProps = { params: Promise<{ basketIdent: string }> };
+
+export async function generateMetadata({ params }: BasketDetailPageProps): Promise<Metadata> {
+  const { basketIdent } = await params;
+  const result = await getBasket(basketIdent);
+  const ident = result.ok ? (result.data.data?.ident ?? basketIdent) : basketIdent;
+  return { title: result.ok && result.data.data ? `Basket ${ident}` : ident };
+}
+
+export default async function BasketDetailPage({ params }: BasketDetailPageProps) {
   const { basketIdent } = await params;
   const result = await getBasket(basketIdent);
 

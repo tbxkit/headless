@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ErrorPanel } from "@/components/shared/error-panel";
@@ -6,6 +7,7 @@ import { getCurrentBasket } from "@/lib/store/basket";
 import { BasketPage } from "@/components/store/basket/basket-page";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Basket" };
 
 export default async function Page() {
   const result = await getCurrentBasket();

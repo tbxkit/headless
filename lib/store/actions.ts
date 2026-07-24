@@ -160,10 +160,7 @@ export async function removeCreatorCodeAction(
 /** Fetches sign-in provider links for the visitor's basket, creating one
  * first if they don't have one yet - authentication is basket-scoped in
  * this API, there's no standalone account/session concept. */
-export async function getSignInLinksAction(
-  _prev: ActionState,
-  _formData: FormData
-): Promise<ActionState> {
+export async function getSignInLinksAction(): Promise<ActionState> {
   try {
     const ident = await getOrCreateBasketIdent();
     const origin = await getSiteOrigin();

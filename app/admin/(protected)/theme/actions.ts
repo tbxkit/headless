@@ -50,10 +50,7 @@ export async function updateThemeAction(
   }
 }
 
-export async function resetThemeAction(
-  _prevState: ActionState,
-  _formData: FormData
-): Promise<ActionState> {
+export async function resetThemeAction(): Promise<ActionState> {
   if (!(await hasAdminSession())) return NOT_SIGNED_IN;
   await resetTheme();
   revalidatePath("/", "layout");

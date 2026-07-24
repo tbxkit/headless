@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Info } from "lucide-react";
@@ -13,11 +14,15 @@ import { getCategory } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 
-export default async function CategoryDetailPage({
-  params,
-}: {
-  params: Promise<{ categoryId: string }>;
-}) {
+type CategoryDetailPageProps = { params: Promise<{ categoryId: string }> };
+
+export async function generateMetadata({ params }: CategoryDetailPageProps): Promise<Metadata> {
+  const { categoryId } = await params;
+  const result = await getCategory(categoryId);
+  return { title: (result.ok && result.data?.name) || categoryId };
+}
+
+export default async function CategoryDetailPage({ params }: CategoryDetailPageProps) {
   const { categoryId } = await params;
   const result = await getCategory(categoryId);
 

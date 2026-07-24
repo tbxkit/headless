@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/shared/empty-state";
@@ -9,6 +10,7 @@ import { PageHeading } from "@/components/store/common/page-heading";
 import { StorePage } from "@/components/store/common/page-container";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Search" };
 
 export default async function SearchPage({
   searchParams,

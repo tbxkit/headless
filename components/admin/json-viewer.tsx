@@ -26,9 +26,15 @@ export function JSONViewer({
   const json = JSON.stringify(data, null, 2);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(json);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    try {
+      await navigator.clipboard.writeText(json);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard access can be denied (permissions) or unavailable
+      // (insecure context) - nothing actionable for the user beyond the
+      // button silently not confirming, so there's no error state to show.
+    }
   }
 
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FileText } from "lucide-react";
 
 import { CMSPageTable } from "@/components/admin/cms-page-table";
@@ -7,6 +8,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { getCustomPages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Pages" };
 
 export default async function PagesListPage() {
   const result = await getCustomPages();

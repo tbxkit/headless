@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
+
 import { PageHeader } from "@/components/admin/page-header";
 
 import { LookupTieredCategoriesForm, UpdateTierForm } from "./tier-tools";
+
+export const metadata: Metadata = { title: "Subscription tiers" };
 
 export default function TiersPage() {
   return (

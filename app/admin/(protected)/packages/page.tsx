@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Package } from "lucide-react";
 
 import { EmptyState } from "@/components/shared/empty-state";
@@ -7,6 +8,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { getAllPackages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Packages" };
 
 export default async function PackagesListPage() {
   const result = await getAllPackages();

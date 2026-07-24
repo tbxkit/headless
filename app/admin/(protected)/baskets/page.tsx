@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
+
 import { PageHeader } from "@/components/admin/page-header";
 
 import { CreateBasketForm, LookupBasketForm } from "./basket-forms";
+
+export const metadata: Metadata = { title: "Basket explorer" };
 
 export default function BasketsPage() {
   return (

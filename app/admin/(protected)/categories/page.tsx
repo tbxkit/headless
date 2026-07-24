@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Boxes } from "lucide-react";
 
 import { CategoryTable } from "@/components/admin/category-table";
@@ -7,6 +8,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { getCategoriesWithPackages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Categories" };
 
 export default async function CategoriesListPage() {
   const result = await getCategoriesWithPackages();

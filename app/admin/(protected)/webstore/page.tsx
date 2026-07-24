@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { JSONViewer } from "@/components/admin/json-viewer";
 import { PageHeader } from "@/components/admin/page-header";
@@ -6,6 +8,7 @@ import { SectionCard } from "@/components/admin/section-card";
 import { getWebstore } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Webstore" };
 
 export default async function WebstorePage() {
   const result = await getWebstore();

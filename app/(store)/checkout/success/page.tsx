@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, ExternalLink } from "lucide-react";
 
@@ -6,6 +7,7 @@ import { formatCurrency } from "@/lib/format";
 import { getCurrentBasket } from "@/lib/store/basket";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Thank you" };
 
 export default async function CheckoutSuccessPage() {
   // Payment has already succeeded by the time this page renders - if the

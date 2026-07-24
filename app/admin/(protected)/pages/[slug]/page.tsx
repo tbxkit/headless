@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ErrorPanel } from "@/components/shared/error-panel";
@@ -9,11 +10,16 @@ import { getCustomPages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 
-export default async function PageDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type PageDetailPageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: PageDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const result = await getCustomPages();
+  const page = result.ok ? result.data.data?.find((candidate) => candidate.slug === slug) : undefined;
+  return { title: page?.title ?? slug };
+}
+
+export default async function PageDetailPage({ params }: PageDetailPageProps) {
   const [{ slug }, result] = await Promise.all([params, getCustomPages()]);
 
   if (!result.ok) {

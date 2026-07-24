@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { API_INFO, ENDPOINT_MANIFEST } from "tebex-headless";
 
 import { ApiExplorer } from "@/components/admin/api-explorer";
 import { PageHeader } from "@/components/admin/page-header";
+
+export const metadata: Metadata = { title: "API explorer" };
 
 export default function ApiExplorerPage() {
   return (
