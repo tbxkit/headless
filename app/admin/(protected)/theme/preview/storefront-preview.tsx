@@ -14,10 +14,10 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { CategoryCard } from "@/themes/default/categories/category-card";
-import { SiteFooter } from "@/themes/default/layout/site-footer";
-import { SiteHeader } from "@/themes/default/layout/site-header";
-import { PackageCard } from "@/themes/default/packages/package-card";
+import { CategoryCard } from "@/components/store/categories/category-card";
+import { SiteFooter } from "@/components/store/layout/site-footer";
+import { SiteHeader } from "@/components/store/layout/site-header";
+import { PackageCard } from "@/components/store/packages/package-card";
 
 import {
   PREVIEW_CATEGORIES,

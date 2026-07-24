@@ -4,9 +4,9 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { Button } from "@/components/ui/button";
 import { getAllPackages } from "@/lib/tebex/queries";
-import { PackageBrowser } from "@/themes/default/packages/package-browser";
-import { PageHeading } from "@/themes/default/shared/page-heading";
-import { StorePage } from "@/themes/default/shared/page-container";
+import { PackageBrowser } from "@/components/store/packages/package-browser";
+import { PageHeading } from "@/components/store/common/page-heading";
+import { StorePage } from "@/components/store/common/page-container";
 
 export const dynamic = "force-dynamic";
 

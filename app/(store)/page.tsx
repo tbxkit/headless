@@ -1,6 +1,6 @@
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { getAllPackages, getCategoriesWithPackages, getSidebarModules, getWebstore } from "@/lib/tebex/queries";
-import { Homepage } from "@/themes/default/homepage/homepage";
+import { Homepage } from "@/components/store/homepage/homepage";
 
 export const dynamic = "force-dynamic";
 

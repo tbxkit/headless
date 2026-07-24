@@ -5,8 +5,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { Button } from "@/components/ui/button";
 import type { getCategoriesWithPackages } from "@/lib/tebex/queries";
-import { PageHeading } from "@/themes/default/shared/page-heading";
-import { StorePage } from "@/themes/default/shared/page-container";
+import { PageHeading } from "@/components/store/common/page-heading";
+import { StorePage } from "@/components/store/common/page-container";
 
 import { CategoryCard } from "./category-card";
 

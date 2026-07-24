@@ -4,8 +4,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { Button } from "@/components/ui/button";
 import type { getAllPackages } from "@/lib/tebex/queries";
-import { PageHeading } from "@/themes/default/shared/page-heading";
-import { StorePage } from "@/themes/default/shared/page-container";
+import { PageHeading } from "@/components/store/common/page-heading";
+import { StorePage } from "@/components/store/common/page-container";
 
 import { PackageBrowser } from "./package-browser";
 

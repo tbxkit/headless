@@ -5,8 +5,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import type { Basket } from "@/lib/store/basket";
 import { formatCurrency } from "@/lib/format";
-import { StoreBreadcrumb } from "@/themes/default/shared/store-breadcrumb";
-import { TrustSignals } from "@/themes/default/shared/trust-signals";
+import { StoreBreadcrumb } from "@/components/store/common/store-breadcrumb";
+import { TrustSignals } from "@/components/store/common/trust-signals";
 
 import { BasketDiscounts } from "./basket-discounts";
 import { BasketPackages } from "./basket-packages";

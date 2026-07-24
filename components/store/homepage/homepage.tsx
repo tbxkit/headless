@@ -6,9 +6,9 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/format";
 import type { getAllPackages, getCategoriesWithPackages, getSidebarModules, getWebstore } from "@/lib/tebex/queries";
-import { CategoryCard } from "@/themes/default/categories/category-card";
-import { AddToBasketForm } from "@/themes/default/packages/add-to-basket-form";
-import { PackageCard } from "@/themes/default/packages/package-card";
+import { CategoryCard } from "@/components/store/categories/category-card";
+import { AddToBasketForm } from "@/components/store/packages/add-to-basket-form";
+import { PackageCard } from "@/components/store/packages/package-card";
 
 import { SectionHeader } from "./section-header";
 import { StoreSidebarModule } from "./store-sidebar-module";

@@ -1,4 +1,4 @@
-import { PackageDetailSkeleton } from "@/themes/default/packages/package-detail-skeleton";
+import { PackageDetailSkeleton } from "@/components/store/packages/package-detail-skeleton";
 
 export default function Loading() {
   return <PackageDetailSkeleton />;
