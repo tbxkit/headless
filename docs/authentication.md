@@ -140,9 +140,13 @@ The trade-offs:
   are tracked, after which the oldest counter is dropped.
 - **Redis failures block sign-in.** If the attempt can't be counted, the password isn't checked.
 
-Better Auth's own HTTP sign-in routes, `/api/auth/sign-in/username` and `/api/auth/sign-in/email`,
-are turned off with `disabledPaths` in `lib/auth.ts`. This app doesn't use them and they would bypass
-the throttle.
+### Disabled HTTP routes
+
+This app calls Better Auth on the server and doesn't use its HTTP routes under `/api/auth/`.
+`disabledPaths` in `lib/auth.ts` turns off the ones that would weaken the login:
+
+- `/sign-in/username` and `/sign-in/email` would bypass the throttle.
+- `/is-username-available` and `/sign-up/email` tell anyone whether a username exists.
 
 ## Storefront "auth": basket-scoped, not account-based
 
