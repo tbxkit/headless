@@ -54,13 +54,16 @@ export async function ensureInitialAdmin(): Promise<void> {
   const email = process.env.ADMIN_EMAIL?.toLowerCase() || `${username.toLowerCase()}@admin.local`;
   const passwordHash = await ctx.password.hash(password);
 
-  const user = await ctx.internalAdapter.createUser({
-    email,
-    name: "Administrator",
-    username,
-    displayUsername: username,
-    emailVerified: true,
-  });
+  const user = await ctx.internalAdapter.createUser(
+    {
+      email,
+      name: "Administrator",
+      username,
+      displayUsername: username,
+      emailVerified: true,
+    },
+    { method: "email-password" }
+  );
 
   await ctx.internalAdapter.linkAccount({
     userId: user.id,
