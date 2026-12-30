@@ -10,13 +10,13 @@ export interface SimpleSession {
   user: { name: string; email: string };
 }
 
-function timingSafeEqual(a: string, b: string): boolean {
+export function timingSafeEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
   const bufB = Buffer.from(b);
   return bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
 }
 
-function sign(value: string, secret: string): string {
+export function sign(value: string, secret: string): string {
   return crypto.createHmac("sha256", secret).update(value).digest("hex");
 }
 
@@ -53,11 +53,15 @@ export async function signInSimple(username: string, password: string): Promise<
 }
 
 export async function getSimpleSession(): Promise<SimpleSession | null> {
+  // Read the cookies before anything can return: this is what makes Next.js
+  // render the calling page per request. Checking the environment first would
+  // let a build without these variables prerender it as "not signed in".
+  const store = await cookies();
+
   const expectedUsername = process.env.ADMIN_USERNAME;
   const secret = process.env.BETTER_AUTH_SECRET;
   if (!expectedUsername || !secret) return null;
 
-  const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (!token) return null;
 

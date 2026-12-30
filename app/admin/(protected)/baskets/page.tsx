@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 
 import { CreateBasketForm, LookupBasketForm } from "./basket-forms";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Basket explorer" };
 
-export default function BasketsPage() {
+export default async function BasketsPage() {
+  await requireAdminSession();
   return (
     <div className="space-y-6">
       <PageHeader

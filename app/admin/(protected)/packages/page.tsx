@@ -5,12 +5,14 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { PackageTable } from "@/components/admin/package-table";
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 import { getAllPackages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Packages" };
 
 export default async function PackagesListPage() {
+  await requireAdminSession();
   const result = await getAllPackages();
 
   return (

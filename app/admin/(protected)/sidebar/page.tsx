@@ -5,12 +5,14 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { PageHeader } from "@/components/admin/page-header";
 import { SidebarModuleCard } from "@/components/admin/sidebar-module-card";
+import { requireAdminSession } from "@/lib/auth";
 import { getSidebarModules } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sidebar modules" };
 
 export default async function SidebarModulesPage() {
+  await requireAdminSession();
   const result = await getSidebarModules();
 
   return (

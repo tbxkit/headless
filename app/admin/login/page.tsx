@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/components/admin/login-form";
-import { auth } from "@/lib/auth";
-import { getSimpleSession } from "@/lib/auth-simple";
-import { redis } from "@/lib/redis";
+import { getAdminSession } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sign in" };
 
 export default async function AdminLoginPage() {
-  const session = redis
-    ? await auth.api.getSession({ headers: await headers() })
-    : await getSimpleSession();
-  if (session) {
+  if (await getAdminSession()) {
     redirect("/admin");
   }
 

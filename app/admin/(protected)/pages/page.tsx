@@ -5,12 +5,14 @@ import { CMSPageTable } from "@/components/admin/cms-page-table";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 import { getCustomPages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Pages" };
 
 export default async function PagesListPage() {
+  await requireAdminSession();
   const result = await getCustomPages();
 
   return (

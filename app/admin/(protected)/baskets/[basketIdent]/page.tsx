@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { PropertyGrid } from "@/components/admin/property-grid";
 import { SectionCard } from "@/components/admin/section-card";
 import { BooleanBadge } from "@/components/admin/status-badge";
+import { requireAdminSession } from "@/lib/auth";
 import { getBasket } from "@/lib/tebex/queries";
 
 import {
@@ -23,6 +24,7 @@ export const dynamic = "force-dynamic";
 type BasketDetailPageProps = { params: Promise<{ basketIdent: string }> };
 
 export async function generateMetadata({ params }: BasketDetailPageProps): Promise<Metadata> {
+  await requireAdminSession();
   const { basketIdent } = await params;
   const result = await getBasket(basketIdent);
   const ident = result.ok ? (result.data.data?.ident ?? basketIdent) : basketIdent;
@@ -30,6 +32,7 @@ export async function generateMetadata({ params }: BasketDetailPageProps): Promi
 }
 
 export default async function BasketDetailPage({ params }: BasketDetailPageProps) {
+  await requireAdminSession();
   const { basketIdent } = await params;
   const result = await getBasket(basketIdent);
 

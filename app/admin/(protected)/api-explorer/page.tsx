@@ -3,10 +3,13 @@ import { API_INFO, ENDPOINT_MANIFEST } from "tebex-headless";
 
 import { ApiExplorer } from "@/components/admin/api-explorer";
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "API explorer" };
 
-export default function ApiExplorerPage() {
+export default async function ApiExplorerPage() {
+  await requireAdminSession();
   return (
     <div className="space-y-6">
       <PageHeader

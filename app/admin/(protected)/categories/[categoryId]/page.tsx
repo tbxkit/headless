@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { PropertyGrid } from "@/components/admin/property-grid";
 import { SectionCard } from "@/components/admin/section-card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { requireAdminSession } from "@/lib/auth";
 import { getCategory } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
@@ -17,12 +18,14 @@ export const dynamic = "force-dynamic";
 type CategoryDetailPageProps = { params: Promise<{ categoryId: string }> };
 
 export async function generateMetadata({ params }: CategoryDetailPageProps): Promise<Metadata> {
+  await requireAdminSession();
   const { categoryId } = await params;
   const result = await getCategory(categoryId);
   return { title: (result.ok && result.data?.name) || categoryId };
 }
 
 export default async function CategoryDetailPage({ params }: CategoryDetailPageProps) {
+  await requireAdminSession();
   const { categoryId } = await params;
   const result = await getCategory(categoryId);
 
