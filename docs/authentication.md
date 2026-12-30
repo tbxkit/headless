@@ -80,10 +80,62 @@ sign in again after switching.
 
 ### The auth boundary
 
-`app/admin/(protected)/layout.tsx` and `app/admin/login/page.tsx` both check
-`redis ? auth.api.getSession(...) : getSimpleSession()` and redirect to/from `/admin/login`
-accordingly. `app/admin/login/` deliberately lives **outside** the `(protected)` route group so
+`lib/auth.ts` has one session check with three entry points:
+
+- `getAdminSession()` returns the session or `null`, picking the right mode. It's wrapped in React's
+  `cache()`, so calling it several times in one render costs one lookup.
+- `requireAdminSession()` returns the session or redirects to `/admin/login`. **Every page under
+  `app/admin/(protected)/` awaits it before fetching anything, and so does its `generateMetadata` if
+  that fetches.**
+- `hasAdminSession()` returns a boolean. Every admin Server Action checks it first, because actions
+  can be called directly over HTTP.
+
+The check in `app/admin/(protected)/layout.tsx` protects the sidebar shell only, not the pages below
+it. Next.js renders a layout and its page independently: if only the layout redirects, the page still
+runs and its output is still in the response, and a crafted RSC request can ask for the page without
+the layout.
+
+The check reads the request's cookies in both modes, so pages that call it are always rendered per
+request, even when the app is built without `REDIS_URL` or the admin variables.
+
+`app/admin/login/` deliberately lives **outside** the `(protected)` route group so
 the login page itself isn't gated by the auth check it exists to satisfy.
+
+### Login throttling
+
+`lib/login-throttle.ts` limits password guessing. `loginAction` counts each attempt before it checks
+the password, in both modes: in Redis when `REDIS_URL` is set, in process memory otherwise.
+
+| Browser | Limit per username | Counter |
+| --- | --- | --- |
+| Unknown | 5 attempts per 5 minutes | Shared by all unknown browsers |
+| Signed in as this user before | 10 attempts per 5 minutes | Its own |
+
+A successful sign-in clears the counter it used and sets `admin_device`, a cookie signed with
+`BETTER_AUTH_SECRET` that marks the browser as known for 180 days. The cookie is not a session and
+gives no access. It survives signing out.
+
+The trade-offs:
+
+- **No client IP.** The app can't tell whether `x-forwarded-for` was set by your proxy or by the
+  attacker, so it isn't used. An attacker gains nothing by spoofing it or by rotating addresses. If you
+  want per-IP limits as well, add them in your proxy or CDN.
+- **Lockout.** Someone who knows the username can block sign-in from *unknown* browsers for as long as
+  they keep trying. Known browsers and existing sessions are not affected. Once the attempts stop,
+  the block ends within 5 minutes; attempts made while blocked don't extend it. An admin who has to
+  sign in from a new browser during an attack must wait or have the attacker blocked upstream.
+- **A correct password is refused too while blocked.** Accepting it would let an attacker keep
+  guessing.
+- **Guessing is slowed, not stopped.** Unknown browsers get at most 1,440 attempts per username per
+  day in total, so the password still has to be strong.
+- **Memory mode is per process.** Counters reset on restart, and each instance of a multi-instance or
+  serverless deployment has its own. Set `REDIS_URL` for one shared limit. At most 10,000 usernames
+  are tracked, after which the oldest counter is dropped.
+- **Redis failures block sign-in.** If the attempt can't be counted, the password isn't checked.
+
+Better Auth's own HTTP sign-in routes, `/api/auth/sign-in/username` and `/api/auth/sign-in/email`,
+are turned off with `disabledPaths` in `lib/auth.ts`. This app doesn't use them and they would bypass
+the throttle.
 
 ## Storefront "auth": basket-scoped, not account-based
 
