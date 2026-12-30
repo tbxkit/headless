@@ -42,8 +42,8 @@ depends entirely on `REDIS_URL`. With Redis, they're bootstrap-only: `ensureInit
 a real Better Auth user with a securely hashed password on first run, and changing the env vars
 afterward has no effect - all sign-ins go through Better Auth's normal stored-account flow.
 Without Redis, there's no stored account at all, so these env vars **are** the credentials, checked
-fresh on every sign-in - changing them takes effect immediately (existing sessions/cookies from
-before the change stop verifying).
+fresh on every sign-in. Restarting with a different username or password also ends every existing
+session.
 
 See [authentication.md](./authentication.md) for the full picture.
 

@@ -66,11 +66,18 @@ practice — it doesn't reliably survive Next.js dev-mode module reloads, and bu
 
 - **No account, no session store.** `signInSimple(username, password)` compares directly against
   `ADMIN_USERNAME`/`ADMIN_PASSWORD` on every sign-in — there's no user record to create or bootstrap.
-- **The "session" is a signed cookie**, not a server-side session lookup: `username.HMAC(username)`,
-  keyed by `BETTER_AUTH_SECRET` (already required for the Redis path). `getSimpleSession()`
-  recomputes the signature and rejects anything that doesn't match in constant time
-  (`crypto.timingSafeEqual`) — this still gates real write access (tiers, coupons, baskets), so it's
-  not just a cosmetic login screen even in demo mode.
+- **The "session" is a signed cookie**, not a server-side session lookup: an expiry time plus an HMAC
+  over that time, the username and the password, keyed by `BETTER_AUTH_SECRET` (already required for
+  the Redis path). `getSimpleSession()` recomputes the signature and rejects anything that doesn't
+  match in constant time (`crypto.timingSafeEqual`) — this still gates real write access (tiers,
+  coupons, baskets), so it's not just a cosmetic login screen even in demo mode.
+- **Sessions last seven days**, counted from sign-in and checked on the server. They aren't extended
+  by activity.
+- **Changing `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `BETTER_AUTH_SECRET` ends every session**, once
+  the server runs with the new value.
+- **A single session can't be revoked.** Signing out removes the cookie from that browser, but a copy
+  of the cookie keeps working until it expires. If one may have leaked, change the password or the
+  secret. Use `REDIS_URL` if you need sessions that can be ended one by one.
 - If `ADMIN_USERNAME`/`ADMIN_PASSWORD`/`BETTER_AUTH_SECRET` aren't all set, this mode simply never
   authenticates anyone (fails closed).
 
