@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 import { storageBackend } from "@/lib/storage/storage";
 import { getTheme } from "@/lib/ui/theme";
 
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Storefront theme" };
 
 export default async function ThemePage() {
+  await requireAdminSession();
   const theme = await getTheme();
 
   return (

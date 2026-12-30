@@ -7,12 +7,14 @@ import { PageHeader } from "@/components/admin/page-header";
 import { SectionCard } from "@/components/admin/section-card";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { Badge } from "@/components/ui/badge";
+import { requireAdminSession } from "@/lib/auth";
 import { getAllPackages, getCategories, getCustomPages, getWebstore } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function AdminDashboardPage() {
+  await requireAdminSession();
   const [webstoreResult, categoriesResult, packagesResult, pagesResult] = await Promise.all([
     getWebstore(),
     getCategories(),

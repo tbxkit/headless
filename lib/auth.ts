@@ -4,6 +4,8 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { username } from "better-auth/plugins";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 
 import { redisAdapter } from "./auth-redis-adapter";
 import { getSimpleSession } from "./auth-simple";
@@ -29,6 +31,17 @@ export const auth = betterAuth({
     // administrator creates later through an internal, authenticated flow.
     disableSignUp: true,
   },
+  // HTTP routes nothing in this app uses. `auth.api.*` calls are not affected.
+  disabledPaths: [
+    // The same password check as lib/auth-actions.ts's `loginAction`, without
+    // its throttle.
+    "/sign-in/username",
+    "/sign-in/email",
+    // Both tell anyone whether a username exists. Sign-up does so even with
+    // `disableSignUp`, because the username plugin checks first.
+    "/is-username-available",
+    "/sign-up/email",
+  ],
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24, // refresh once per day of activity
@@ -64,16 +77,36 @@ export const auth = betterAuth({
 export type Session = typeof auth.$Infer.Session;
 
 /**
- * True if the current request has a valid admin session, checked the same
- * way regardless of `REDIS_URL` (see lib/auth-simple.ts). Server Actions are
+ * The current request's admin session, or `null`, checked the same way
+ * regardless of `REDIS_URL` (see lib/auth-simple.ts). Wrapped in React's
+ * `cache()` so the layout, page and `generateMetadata` of one render share a
+ * single lookup.
+ */
+export const getAdminSession = cache(async () =>
+  redis ? auth.api.getSession({ headers: await headers() }) : getSimpleSession()
+);
+
+/**
+ * Returns the admin session or redirects to the login page. Every page under
+ * app/admin/(protected)/ must await this before fetching anything, and so
+ * must its `generateMetadata` if it fetches. The check in the layout does not
+ * protect them: Next.js renders a layout and its page independently, so the
+ * page's output is sent even when the layout redirects, and a client can ask
+ * for the page without the layout.
+ */
+export async function requireAdminSession() {
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  return session;
+}
+
+/**
+ * True if the current request has a valid admin session. Server Actions are
  * callable directly over HTTP once deployed, bypassing whatever a page's own
  * layout-level session check would otherwise enforce - every admin Server
  * Action that mutates data must call this itself, not rely on
  * app/admin/(protected)/layout.tsx alone.
  */
 export async function hasAdminSession(): Promise<boolean> {
-  if (redis) {
-    return (await auth.api.getSession({ headers: await headers() })) !== null;
-  }
-  return (await getSimpleSession()) !== null;
+  return (await getAdminSession()) !== null;
 }

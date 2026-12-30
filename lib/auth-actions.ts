@@ -7,6 +7,7 @@ import type { ActionState } from "@/lib/action-state";
 import { auth } from "@/lib/auth";
 import { signInSimple, signOutSimple } from "@/lib/auth-simple";
 import { stringField } from "@/lib/form-data";
+import { beginLoginAttempt, type LoginAttempt } from "@/lib/login-throttle";
 import { redis } from "@/lib/redis";
 
 /** Shared by both the login page and the admin sidebar's sign-out button -
@@ -20,6 +21,23 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
     return { status: "error", message: "Enter a username and password." };
   }
 
+  let attempt: LoginAttempt;
+  try {
+    attempt = await beginLoginAttempt(username);
+  } catch (error) {
+    // Redis is configured but unreachable. Without a counter there is no
+    // limit, so don't check the password at all.
+    console.error("[auth] Could not count login attempts:", error);
+    return { status: "error", message: "Sign-in is temporarily unavailable. Try again shortly." };
+  }
+  if (!attempt.allowed) {
+    const minutes = Math.ceil(attempt.retryAfterSeconds / 60);
+    return {
+      status: "error",
+      message: `Too many sign-in attempts. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`,
+    };
+  }
+
   if (redis) {
     try {
       await auth.api.signInUsername({ body: { username, password } });
@@ -30,6 +48,7 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
     return { status: "error", message: "Invalid username or password." };
   }
 
+  await attempt.succeed();
   redirect("/admin");
 }
 

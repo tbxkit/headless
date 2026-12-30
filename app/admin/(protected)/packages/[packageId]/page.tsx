@@ -11,6 +11,7 @@ import { PropertyGrid } from "@/components/admin/property-grid";
 import { SectionCard } from "@/components/admin/section-card";
 import { EnumBadge } from "@/components/admin/status-badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { requireAdminSession } from "@/lib/auth";
 import { formatCurrency } from "@/lib/format";
 import { getPackage } from "@/lib/tebex/queries";
 
@@ -19,12 +20,14 @@ export const dynamic = "force-dynamic";
 type PackageDetailPageProps = { params: Promise<{ packageId: string }> };
 
 export async function generateMetadata({ params }: PackageDetailPageProps): Promise<Metadata> {
+  await requireAdminSession();
   const { packageId } = await params;
   const result = await getPackage(packageId);
   return { title: (result.ok && result.data?.name) || packageId };
 }
 
 export default async function PackageDetailPage({ params }: PackageDetailPageProps) {
+  await requireAdminSession();
   const { packageId } = await params;
   const result = await getPackage(packageId);
 

@@ -31,7 +31,7 @@ using raw `ioredis` commands). They're namespaced separately (`theme:active` vs
 
 | Variable | Required | Effect when unset |
 | --- | --- | --- |
-| `BETTER_AUTH_SECRET` | Yes, for production | Signs/encrypts sessions and cookies. Generate with `openssl rand -base64 32`. Read automatically by the `betterAuth()` call in `lib/auth.ts` — never referenced directly via `process.env` in this codebase. |
+| `BETTER_AUTH_SECRET` | Yes, for production | Signs/encrypts sessions and cookies. Generate with `openssl rand -base64 32`. Read automatically by the `betterAuth()` call in `lib/auth.ts`, and directly by `lib/auth-simple.ts` (the no-Redis session cookie) and `lib/login-throttle.ts` (the known-device cookie). |
 | `BETTER_AUTH_URL` | Yes | The base URL this app is served from, used to build auth callback URLs. Defaults to `http://localhost:3000` for local dev. |
 | `ADMIN_USERNAME` | Yes (see note) | **With `REDIS_URL`:** bootstrap-only - creates the very first administrator account the first time the server starts with zero admins in the store (see `lib/auth-bootstrap.ts`). **Without `REDIS_URL`:** required on every sign-in - `lib/auth-simple.ts` compares credentials directly against this env var each time, there's no stored account. |
 | `ADMIN_PASSWORD` | Yes (see note) | Same split as above. Better Auth's `minPasswordLength` (Redis path) defaults to 8 characters; the no-Redis path doesn't enforce a minimum length itself. |
@@ -42,8 +42,8 @@ depends entirely on `REDIS_URL`. With Redis, they're bootstrap-only: `ensureInit
 a real Better Auth user with a securely hashed password on first run, and changing the env vars
 afterward has no effect - all sign-ins go through Better Auth's normal stored-account flow.
 Without Redis, there's no stored account at all, so these env vars **are** the credentials, checked
-fresh on every sign-in - changing them takes effect immediately (existing sessions/cookies from
-before the change stop verifying).
+fresh on every sign-in. Restarting with a different username or password also ends every existing
+session.
 
 See [authentication.md](./authentication.md) for the full picture.
 

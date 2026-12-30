@@ -6,6 +6,7 @@ import { JSONViewer } from "@/components/admin/json-viewer";
 import { PageHeader } from "@/components/admin/page-header";
 import { PropertyGrid } from "@/components/admin/property-grid";
 import { SectionCard } from "@/components/admin/section-card";
+import { requireAdminSession } from "@/lib/auth";
 import { getCustomPages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 type PageDetailPageProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: PageDetailPageProps): Promise<Metadata> {
+  await requireAdminSession();
   const { slug } = await params;
   const result = await getCustomPages();
   const page = result.ok ? result.data.data?.find((candidate) => candidate.slug === slug) : undefined;
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: PageDetailPageProps): Promise
 }
 
 export default async function PageDetailPage({ params }: PageDetailPageProps) {
+  await requireAdminSession();
   const [{ slug }, result] = await Promise.all([params, getCustomPages()]);
 
   if (!result.ok) {

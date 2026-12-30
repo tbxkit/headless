@@ -39,7 +39,9 @@ there's no separate registration step.
 
 ## Adding a new resource page
 
-Follow the existing per-resource pattern:
+Follow the existing per-resource pattern. Start every page, and every `generateMetadata` that fetches,
+with `await requireAdminSession()` from `lib/auth.ts`. The layout's check doesn't protect the page: see
+[authentication.md](./authentication.md#the-auth-boundary).
 
 1. Add a query/mutation wrapper in `lib/tebex/queries.ts` / `mutations.ts` if one doesn't exist
    yet (see [tebex-integration.md](./tebex-integration.md)).

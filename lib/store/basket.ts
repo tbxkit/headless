@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import type { components } from "tebex-headless";
 
+import { TebexUnreachableError } from "@/lib/tebex/errors";
 import { createBasket } from "@/lib/tebex/mutations";
 import { getBasket } from "@/lib/tebex/queries";
 import type { TebexResult } from "@/lib/tebex/queries";
@@ -43,6 +44,8 @@ export async function getOrCreateBasketIdent(): Promise<string> {
   const existing = await getBasketIdent();
   if (existing) {
     const result = await getBasket(existing);
+    // This says nothing about the basket, so don't replace it with a new one.
+    if (!result.ok && result.error instanceof TebexUnreachableError) throw result.error;
     // A completed basket has already been paid for - don't keep adding new
     // items to it. Falling through here creates a fresh one instead.
     if (result.ok && result.data.data && !result.data.data.complete) return existing;

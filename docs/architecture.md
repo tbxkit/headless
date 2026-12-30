@@ -38,6 +38,7 @@ lib/
   ui/               the theme system: tokens, Redis persistence, CSS serialization
   storage/          generic KV wrapper (unstorage) used by the theme system
   auth.ts, auth-*.ts, redis.ts   Better Auth config + its Redis-backed adapter
+  login-throttle.ts              limits admin sign-in attempts
   action-state.ts, form-data.ts  shared Server Action plumbing
   format.ts, site.ts, utils.ts   small stateless helpers
 ```

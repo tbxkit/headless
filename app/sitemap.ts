@@ -3,6 +3,11 @@ import type { MetadataRoute } from "next";
 import { getSiteOrigin } from "@/lib/site";
 import { getAllPackages, getCategoriesWithPackages, getCustomPages } from "@/lib/tebex/queries";
 
+// With NEXT_PUBLIC_SITE_URL set nothing here reads the request, so Next.js would
+// prerender it. A build during a Tebex outage would then freeze a sitemap
+// without products.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [origin, categoriesResult, packagesResult, pagesResult] = await Promise.all([
     getSiteOrigin(),

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 
 import { LookupTieredCategoriesForm, UpdateTierForm } from "./tier-tools";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Subscription tiers" };
 
-export default function TiersPage() {
+export default async function TiersPage() {
+  await requireAdminSession();
   return (
     <div className="space-y-6">
       <PageHeader

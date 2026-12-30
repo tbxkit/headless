@@ -5,12 +5,14 @@ import { JSONViewer } from "@/components/admin/json-viewer";
 import { PageHeader } from "@/components/admin/page-header";
 import { PropertyGrid } from "@/components/admin/property-grid";
 import { SectionCard } from "@/components/admin/section-card";
+import { requireAdminSession } from "@/lib/auth";
 import { getWebstore } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Webstore" };
 
 export default async function WebstorePage() {
+  await requireAdminSession();
   const result = await getWebstore();
 
   return (

@@ -5,12 +5,14 @@ import { CategoryTable } from "@/components/admin/category-table";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorPanel } from "@/components/shared/error-panel";
 import { PageHeader } from "@/components/admin/page-header";
+import { requireAdminSession } from "@/lib/auth";
 import { getCategoriesWithPackages } from "@/lib/tebex/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Categories" };
 
 export default async function CategoriesListPage() {
+  await requireAdminSession();
   const result = await getCategoriesWithPackages();
 
   return (
