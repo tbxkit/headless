@@ -1,8 +1,14 @@
 import "server-only";
 
+import { unstable_rethrow } from "next/navigation";
 import type { operations } from "tebex-headless";
 
-import { TebexNotConfiguredError, toTebexApiError, type TebexApiError } from "./errors";
+import {
+  TebexNotConfiguredError,
+  TebexUnreachableError,
+  toTebexApiError,
+  type TebexApiError,
+} from "./errors";
 
 /**
  * Extracts an operation's 200 JSON response type directly from the
@@ -19,16 +25,25 @@ export type OperationResponse<Op extends keyof operations> =
 
 export type TebexResult<T> =
   | { ok: true; data: T }
-  | { ok: false; error: TebexApiError | TebexNotConfiguredError };
+  | { ok: false; error: TebexApiError | TebexNotConfiguredError | TebexUnreachableError };
 
 type FetchResponse<T> = Promise<{ data?: T; error?: unknown; response: Response }>;
 
 export async function unwrapTebexResponse<T>(promise: FetchResponse<T>): Promise<TebexResult<T>> {
-  const { data, error, response } = await promise;
-  if (error !== undefined) {
-    return { ok: false, error: toTebexApiError(error, response) };
+  try {
+    const { data, error, response } = await promise;
+    // openapi-fetch leaves `error` undefined for a failed response without a
+    // body, so the status decides.
+    if (error !== undefined || !response.ok) {
+      return { ok: false, error: toTebexApiError(error, response) };
+    }
+    return { ok: true, data: data as T };
+  } catch (error) {
+    // Next.js signals things like dynamic rendering by throwing from fetch().
+    unstable_rethrow(error);
+    console.error("[tebex] Request failed:", error);
+    return { ok: false, error: new TebexUnreachableError(error) };
   }
-  return { ok: true, data: data as T };
 }
 
 export const tebexNotConfigured = <T>(): TebexResult<T> => ({

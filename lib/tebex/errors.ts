@@ -23,6 +23,15 @@ export class TebexNotConfiguredError extends Error {
   }
 }
 
+/** No usable answer from Tebex: the request failed at network level, or the
+ * reply wasn't the JSON it claimed to be. */
+export class TebexUnreachableError extends Error {
+  constructor(cause: unknown) {
+    super("Tebex could not be reached.", { cause });
+    this.name = "TebexUnreachableError";
+  }
+}
+
 function isErrorResponseShape(value: unknown): value is ErrorResponse {
   return typeof value === "object" && value !== null;
 }

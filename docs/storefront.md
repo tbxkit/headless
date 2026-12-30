@@ -15,7 +15,7 @@ There's no login required to have a basket. `lib/store/basket-cookie.ts` manages
   cookie writes). Returns `null` if there's no basket yet or the lookup fails.
 - **`getOrCreateBasketIdent()`** — creates a new basket (and sets the cookie) if none exists, or if
   the stored one is already `complete` (paid — a finished order's basket is never reused for new
-  items). **Writes a cookie, so this is only callable from a Server Action or Route Handler**, never
+  items). Throws if Tebex can't be reached, rather than replacing a basket that may be fine. **Writes a cookie, so this is only callable from a Server Action or Route Handler**, never
   from a Server Component render.
 
 ## Cart mutations: Server Actions, not a client-side cart store
