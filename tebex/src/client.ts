@@ -1,9 +1,13 @@
-import createClient from "openapi-fetch";
+import createClient, { type ClientOptions } from "openapi-fetch";
 
 import type { paths } from "./api/schema";
 
-export function createTebexClient(publicToken: string) {
+/** `fetch` replaces the global one, e.g. to add a timeout. */
+export type TebexClientOptions = Pick<ClientOptions, "fetch">;
+
+export function createTebexClient(publicToken: string, options?: TebexClientOptions) {
   return createClient<paths>({
+    ...options,
     baseUrl: `https://headless.tebex.io/api/accounts/${publicToken}`,
   });
 }
@@ -18,8 +22,9 @@ export type TebexClient = ReturnType<typeof createTebexClient>;
  * only supports a single base URL per client, so a second client scoped to
  * that server is needed to call them with correct URLs.
  */
-export function createTebexBasketClient() {
+export function createTebexBasketClient(options?: TebexClientOptions) {
   return createClient<paths>({
+    ...options,
     baseUrl: "https://headless.tebex.io/api/baskets",
   });
 }

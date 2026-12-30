@@ -23,11 +23,13 @@ export class TebexNotConfiguredError extends Error {
   }
 }
 
-/** No usable answer from Tebex: the request failed at network level, or the
- * reply wasn't the JSON it claimed to be. */
+/** No usable answer from Tebex: the request failed at network level or timed
+ * out, or the reply wasn't the JSON it claimed to be. A mutation that ends this
+ * way may still have been carried out. */
 export class TebexUnreachableError extends Error {
   constructor(cause: unknown) {
-    super("Tebex could not be reached.", { cause });
+    const timedOut = cause instanceof Error && cause.name === "TimeoutError";
+    super(timedOut ? "Tebex took too long to respond." : "Tebex could not be reached.", { cause });
     this.name = "TebexUnreachableError";
   }
 }

@@ -9,6 +9,15 @@ import {
 
 const storeToken = process.env.TEBEX_STORE_TOKEN;
 
+/** Covers the whole exchange, including reading the body. Tebex normally answers
+ * well within a second; this is for when it doesn't answer at all. */
+const TIMEOUT_MS = 10_000;
+
+/** Never retries: a mutation that timed out may still have been carried out. */
+function fetchWithTimeout(request: Request, init?: RequestInit): Promise<Response> {
+  return fetch(request, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+}
+
 let client: TebexClient | null = null;
 let basketClient: TebexBasketClient | null = null;
 
@@ -19,7 +28,7 @@ let basketClient: TebexBasketClient | null = null;
 export function getTebexClient(): TebexClient | null {
   if (!storeToken) return null;
   if (!client) {
-    client = createTebexClient(storeToken);
+    client = createTebexClient(storeToken, { fetch: fetchWithTimeout });
   }
   return client;
 }
@@ -30,7 +39,7 @@ export function getTebexClient(): TebexClient | null {
  */
 export function getTebexBasketClient(): TebexBasketClient {
   if (!basketClient) {
-    basketClient = createTebexBasketClient();
+    basketClient = createTebexBasketClient({ fetch: fetchWithTimeout });
   }
   return basketClient;
 }
