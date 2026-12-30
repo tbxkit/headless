@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import type { components } from "tebex-headless";
 
-import { TebexUnreachableError } from "@/lib/tebex/errors";
+import { TebexApiError } from "@/lib/tebex/errors";
 import { createBasket } from "@/lib/tebex/mutations";
 import { getBasket } from "@/lib/tebex/queries";
 import type { TebexResult } from "@/lib/tebex/queries";
@@ -36,19 +36,30 @@ export const getCurrentBasket = cache(async (): Promise<TebexResult<Basket | nul
   return { ok: true, data: result.data.data ?? null };
 });
 
+/** Whether Tebex says the basket no longer exists. Any other failure (an
+ * outage, a timeout, rate limiting) says nothing about the basket. */
+function isGone(error: Error): boolean {
+  return error instanceof TebexApiError && (error.status === 404 || error.status === 410);
+}
+
 /** Resolves the visitor's basket identifier, creating a new basket (and
- * setting its cookie) if none exists yet or the stored one is no longer
- * valid. Sets a cookie, so this may only be called from a Server Action or
+ * setting its cookie) if none exists yet, or the stored one is gone or already
+ * paid for. Throws when that can't be determined, because a new basket would
+ * replace whatever the visitor had in the old one. Sets a cookie, so this may only be called from a Server Action or
  * Route Handler. */
 export async function getOrCreateBasketIdent(): Promise<string> {
   const existing = await getBasketIdent();
   if (existing) {
     const result = await getBasket(existing);
-    // This says nothing about the basket, so don't replace it with a new one.
-    if (!result.ok && result.error instanceof TebexUnreachableError) throw result.error;
-    // A completed basket has already been paid for - don't keep adding new
-    // items to it. Falling through here creates a fresh one instead.
-    if (result.ok && result.data.data && !result.data.data.complete) return existing;
+    if (result.ok) {
+      const basket = result.data?.data;
+      if (!basket) throw new Error("Tebex returned no basket. Please try again.");
+      // A completed basket has already been paid for - don't keep adding new
+      // items to it. Falling through here creates a fresh one instead.
+      if (!basket.complete) return existing;
+    } else if (!isGone(result.error)) {
+      throw result.error;
+    }
   }
 
   const origin = await getSiteOrigin();
