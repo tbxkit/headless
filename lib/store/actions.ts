@@ -14,6 +14,7 @@ import {
   updateBasketPackageQuantity,
 } from "@/lib/tebex/mutations";
 import { getBasketAuthUrls } from "@/lib/tebex/queries";
+import { TebexUnreachableError } from "@/lib/tebex/errors";
 import type { ActionState } from "@/lib/action-state";
 import { stringField } from "@/lib/form-data";
 import { getSiteOrigin } from "@/lib/site";
@@ -37,6 +38,15 @@ export async function addToBasketAction(
   try {
     const ident = await getOrCreateBasketIdent();
     const result = await addBasketPackage(ident, packageId, quantity, dynamic);
+    if (!result.ok && result.error instanceof TebexUnreachableError) {
+      // The item may have been added anyway. Adding it again could mean paying
+      // twice, so point to the basket instead of just reporting a failure.
+      revalidateBasket();
+      return {
+        status: "error",
+        message: `${result.error.message} Check your basket before trying again.`,
+      };
+    }
     if (!result.ok) return { status: "error", message: result.error.message };
     revalidateBasket();
     return { status: "success", message: "Added to basket." };

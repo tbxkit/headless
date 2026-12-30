@@ -6,13 +6,16 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Damianko135/tebex-template.git"
+    "url": "https://github.com/tbxkit/headless.git"
   },
+  "packageManager": "pnpm@11.10.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -42,6 +45,7 @@
     "eslint-config-next": "16.5.3",
     "shadcn": "^4.14.1",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

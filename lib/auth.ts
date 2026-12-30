@@ -31,7 +31,9 @@ export const auth = betterAuth({
     // administrator creates later through an internal, authenticated flow.
     disableSignUp: true,
   },
-  // HTTP routes nothing in this app uses. `auth.api.*` calls are not affected.
+  // This app has no route handler for Better Auth: everything goes through
+  // `auth.api.*`, which this list doesn't affect. It's here so that adding a
+  // handler later doesn't bring these routes back.
   disabledPaths: [
     // The same password check as lib/auth-actions.ts's `loginAction`, without
     // its throttle.

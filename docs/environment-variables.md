@@ -32,7 +32,7 @@ using raw `ioredis` commands). They're namespaced separately (`theme:active` vs
 | Variable | Required | Effect when unset |
 | --- | --- | --- |
 | `BETTER_AUTH_SECRET` | Yes, for production | Signs/encrypts sessions and cookies. Generate with `openssl rand -base64 32`. Read automatically by the `betterAuth()` call in `lib/auth.ts`, and directly by `lib/auth-simple.ts` (the no-Redis session cookie) and `lib/login-throttle.ts` (the known-device cookie). |
-| `BETTER_AUTH_URL` | Yes | The base URL this app is served from, used to build auth callback URLs. Defaults to `http://localhost:3000` for local dev. |
+| `BETTER_AUTH_URL` | Yes | The base URL this app is served from. Better Auth uses it to decide on secure cookies and trusted origins. Defaults to `http://localhost:3000` for local dev. |
 | `ADMIN_USERNAME` | Yes (see note) | **With `REDIS_URL`:** bootstrap-only - creates the very first administrator account the first time the server starts with zero admins in the store (see `lib/auth-bootstrap.ts`). **Without `REDIS_URL`:** required on every sign-in - `lib/auth-simple.ts` compares credentials directly against this env var each time, there's no stored account. |
 | `ADMIN_PASSWORD` | Yes (see note) | Same split as above. Better Auth's `minPasswordLength` (Redis path) defaults to 8 characters; the no-Redis path doesn't enforce a minimum length itself. |
 | `ADMIN_EMAIL` | No | Better Auth's schema always has an `email` column even though this app only asks for a username. If unset, one is synthesized as `{username}@admin.local` — never shown in the UI, has no effect on sign-in. Only relevant to the Redis path; the no-Redis fallback doesn't use it. |

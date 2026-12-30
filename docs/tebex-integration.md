@@ -67,8 +67,9 @@ every caller has to handle the "not configured" case explicitly — see below.
   path resolves a `$ref`.
 - **`lib/tebex/errors.ts`** — `TebexApiError` (normalizes RFC 7807 problem+json error bodies),
   `TebexNotConfiguredError` (returned when `TEBEX_STORE_TOKEN` is unset) and
-  `TebexUnreachableError` (returned when the request fails at network level or the reply isn't valid
-  JSON; the cause is logged on the server).
+  `TebexUnreachableError` (returned when the request fails at network level, gets no full reply
+  within 10 seconds, or gets one that isn't valid JSON; the cause is logged on the server). Requests
+  are never retried, because a change that timed out may still have been carried out.
 - **`lib/tebex/queries.ts`** / **`lib/tebex/mutations.ts`** — one thin, typed function per Headless
   API operation, each returning `Promise<TebexResult<...>>`. Every page and Server Action calls
   these, never `tebex-headless` directly.
