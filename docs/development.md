@@ -34,6 +34,8 @@ accounts existing, it bootstraps the first admin automatically — see
 | `pnpm build` | `next build` |
 | `pnpm start` | `next start` (run `build` first) |
 | `pnpm lint` | `eslint` |
+| `pnpm typecheck` | `next typegen`, then `tsc --noEmit` |
+| `pnpm test` | `vitest run` |
 
 ## Workspace layout
 
@@ -55,14 +57,19 @@ and why the client is generated rather than hand-written.
 ## Verifying a change before considering it done
 
 ```bash
-npx tsc --noEmit -p tsconfig.json
-npx eslint .
-npx next build
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
 ```
 
-All three should be clean (build produces zero TypeScript errors and zero eslint errors — a
+CI runs the same four on every pull request (`.github/workflows/ci.yml`). All should be clean (build produces zero TypeScript errors and zero eslint errors — a
 handful of pre-existing `no-unused-vars` *warnings* on intentionally-unused `useActionState`
 `prevState` parameters are expected and harmless).
+
+Tests sit next to the code they cover (`*.test.ts`); `test/` holds the shared setup. They replace
+`fetch`, so they never reach Tebex, and need no Redis. `app/admin/protected.test.ts` finds the admin
+pages and actions on disk, so new ones are checked for a session automatically.
 
 **If your change touches a page that only renders in the "Tebex not configured" fallback state
 during local dev**, smoke-test it with a real `TEBEX_STORE_TOKEN` at least once before calling it
