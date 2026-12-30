@@ -31,6 +31,11 @@ export const auth = betterAuth({
     // administrator creates later through an internal, authenticated flow.
     disableSignUp: true,
   },
+  // Signing in goes through lib/auth-actions.ts's `loginAction`, which
+  // throttles attempts. These are the HTTP routes to the same password check;
+  // nothing in this app uses them and they would bypass that throttle.
+  // `auth.api.*` calls are not affected.
+  disabledPaths: ["/sign-in/username", "/sign-in/email"],
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24, // refresh once per day of activity
