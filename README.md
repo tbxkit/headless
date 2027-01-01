@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./.github/brand/banner.svg" alt="tbxkit headless: Next.js storefront and admin for Tebex" width="100%">
+</p>
+
 # Tebex Storefront Template
 
 A [Next.js](https://nextjs.org) App Router application that's both a customer-facing storefront
