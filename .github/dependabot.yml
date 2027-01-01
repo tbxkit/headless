@@ -5,6 +5,14 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # @types/node must match the Node the repo runs on (24, see ci.yml).
+      - dependency-name: "@types/node"
+        versions: [">=25"]
+      # js-yaml 5 rejects the Tebex openapi.yaml (build-manifest fails with
+      # "deficient indentation"), and CI does not run that script.
+      - dependency-name: "js-yaml"
+        update-types: ["version-update:semver-major"]
     groups:
       # Majors still get their own PR, so a breaking one gets its own review.
       minor-and-patch:
