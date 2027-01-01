@@ -19,7 +19,7 @@
     "@types/node": "^20",
     "js-yaml": "^4.3.0",
     "openapi-typescript": "^7.13.0",
-    "tsx": "^4.23.17"
+    "tsx": "^4.23.18"
   },
   "dependencies": {
     "openapi-fetch": "^0.17.0"
