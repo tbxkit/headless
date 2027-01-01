@@ -6,6 +6,8 @@ allowBuilds:
 # Pinned exactly by @redocly/openapi-core and @tailwindcss/typography, so a
 # normal update can't reach the fixed versions. Remove once they catch up.
 overrides:
+  # typescript-estree pins 10.2.5, inside the advisory range.
+  minimatch@10.2.5: ^11.0.30
   js-yaml@4.2.0: ^4.3.2
   postcss-selector-parser@6.0.10: ^6.1.6
 
