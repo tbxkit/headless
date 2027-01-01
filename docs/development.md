@@ -83,3 +83,14 @@ via `lucide-react`, Tailwind CSS file at `lib/ui/globals.css`). When adding a ne
 run the CLI rather than hand-copying a component — and afterward double-check
 `components.json`'s `tailwind.css` field still points at `lib/ui/globals.css`; it has
 self-healed to a stale path before when CSS files under `lib/ui/` were renamed/deleted.
+
+## Maintaining
+
+Everything needed to run this project is in this repository and its issues. `main` is protected: a
+change goes in through a pull request with green CI that is up to date with `main`.
+
+Dependabot opens update pull requests every week. Merge the green ones; fix or close a red one.
+Read the changelog before a major version. The Tebex client isn't updated automatically, see
+[Workspace layout](#workspace-layout) for the command.
+
+Nothing is deployed from this repository.
